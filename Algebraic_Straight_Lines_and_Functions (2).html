@@ -1,0 +1,3110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Outwood Academy North Pole — Algebra 14 Festive Revision</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Sticker base adapted for Outwood Academy North Pole */
+      --background: #fcf7fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #f6ecf5;
+      --surface-container-high: #eddceb;
+
+      /* Ink */
+      --on-surface: #26122c;
+      --on-surface-variant: #5b3f63;
+
+      /* Rules */
+      --outline: #8d6d96;
+      --outline-variant: #decce3;
+
+      /* Outwood Festive Accents: Rich Plum Purple, Magenta/Berry, Gold & Festive Pine */
+      --primary: #b8186b;
+      --on-primary: #ffffff;
+      --primary-container: #f7d4e8;
+      --on-primary-container: #4a0a2c;
+      --secondary: #5a1f6e;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf2;
+      --tertiary: #d49b1a;
+      --tertiary-soft: #fdf3d7;
+      --tertiary-ink: #704e04;
+      --pine: #196b45;
+      --pine-soft: #daf2e5;
+      --error: #b82234;
+      --error-soft: #fde4e7;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b8186b;
+      --data-2: #5a1f6e;
+      --data-3: #d49b1a;
+      --data-4: #196b45;
+      --data-context: #cdb9d4;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 6px 22px rgb(184 24 107 / 0.16);
+      --shadow-pink-deep: 0 12px 30px rgb(184 24 107 / 0.28);
+      --shadow-grape: 0 6px 22px rgb(90 31 110 / 0.16);
+      --shadow-gold: 0 6px 22px rgb(212 155 26 / 0.20);
+      --shadow-pine: 0 6px 22px rgb(25 107 69 / 0.14);
+      --hero-gradient: linear-gradient(135deg, #3c114d 0%, #68196f 52%, #9d1861 100%);
+      --gold-shimmer: linear-gradient(90deg, #f3ca52 0%, #d49b1a 50%, #f5d878 100%);
+      --snow-white: rgba(255, 255, 255, 0.92);
+      --snow-gold: rgba(245, 216, 120, 0.72);
+      --glass-bg: rgb(255 255 255 / 0.14);
+      --glass-bg-soft: rgb(255 255 255 / 0.10);
+      --glass-bg-hover: rgb(255 255 255 / 0.28);
+      --glass-border: rgb(255 255 255 / 0.35);
+      --gold-border-soft: rgb(245 216 120 / 0.55);
+      --focus-ring-shadow: 0 0 0 3px rgb(184 24 107 / 0.18);
+      --crest-mid: #8b1968;
+      --crest-gold-light: #f7dc79;
+      --pop-scale: scale(1.03);
+      --lift: translateY(-3px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic & focus tokens */
+      --positive: #196b45;
+      --warning: #9e6b05;
+      --focus: #b8186b;
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.15rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      color: var(--on-surface);
+      background-color: var(--background);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Snow canvas overlay */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout — full-width spacious container */
+    .page-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Banner */
+    .hero-band {
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-2xl);
+      box-shadow: var(--shadow-grape);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .academy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--glass-bg);
+      border: 1.5px solid var(--gold-border-soft);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary-soft);
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hero-main-grid {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .crest-frame {
+      width: 156px;
+      height: 174px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass-bg-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      border: 2px solid var(--gold-border-soft);
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-primary);
+    }
+
+    .hero-copy h1 em {
+      font-style: normal;
+      color: var(--tertiary-soft);
+      text-decoration: underline;
+      text-decoration-color: var(--tertiary);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--primary-container);
+    }
+
+    /* Summary & Progress Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(2) { box-shadow: var(--shadow-grape); }
+    .kpi-card:nth-child(3) { box-shadow: var(--shadow-gold); }
+    .kpi-card:nth-child(4) { box-shadow: var(--shadow-pine); }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-shimmer);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Quick-jump navigation pills */
+    .module-nav {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .module-nav-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-right: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1.5px solid var(--outline-variant);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .nav-pill:hover {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+    }
+
+    .nav-pill.done {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-gold {
+      background: var(--tertiary);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-ghost-light {
+      background: var(--glass-bg);
+      color: var(--on-primary);
+      border: 1.5px solid var(--glass-border);
+    }
+    .btn-ghost-light:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border: 2px solid var(--outline);
+    }
+
+    /* Lesson Modules */
+    .module-section {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-xl);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .module-section:nth-of-type(even) {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px dashed var(--outline-variant);
+    }
+
+    .module-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .lesson-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .time-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-soft);
+      color: var(--tertiary-ink);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .module-header h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .module-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .module-status-pill.complete {
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    /* Concept + Interactive Lab Asymmetric Grid */
+    .concept-lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .concept-notes {
+      display: grid;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+
+    .concept-notes p {
+      margin: 0;
+    }
+
+    .rule-callout {
+      background: var(--surface-container);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .rule-callout strong {
+      color: var(--secondary);
+    }
+
+    .formula-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .formula-chip {
+      background: var(--tertiary-soft);
+      color: var(--on-surface);
+      border: 1.5px solid var(--tertiary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Lab Panel */
+    .lab-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .lab-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 140px;
+    }
+
+    .control-field label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .lab-readout {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+    }
+
+    .svg-graph-box {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      padding: var(--space-xs);
+      display: flex;
+      justify-content: center;
+    }
+
+    .svg-graph-box svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* Questions Grid */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .question-card.state-solved {
+      border-color: var(--pine);
+      box-shadow: var(--shadow-pine);
+    }
+
+    .question-card.state-locked {
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .q-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .attempt-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .attempt-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      border: 1.5px solid var(--outline);
+    }
+
+    .attempt-dot.used {
+      background: var(--error);
+      border-color: var(--error);
+    }
+
+    .attempt-dot.won {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .q-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .q-diagram {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: center;
+    }
+
+    .q-diagram svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+    }
+
+    /* Inputs */
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .input-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    select {
+      padding-right: 2.25rem;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    input:disabled,
+    select:disabled {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      cursor: not-allowed;
+    }
+
+    .answer-row .input-wrap {
+      flex: 1 1 180px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .answer-row .input-wrap label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Multiple choice buttons */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mcq-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mcq-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+    }
+
+    .mcq-btn.selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .mcq-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Feedback, Hint & Worked Solution Boxes */
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-banner.visible { display: block; }
+    .feedback-banner.is-correct {
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+    .feedback-banner.is-wrong {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .feedback-banner.is-warn {
+      background: var(--tertiary-soft);
+      color: var(--tertiary-ink);
+    }
+
+    .unlock-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+    .lock-badge.unlocked {
+      background: var(--tertiary-soft);
+      color: var(--tertiary-ink);
+    }
+    .lock-badge.solved-badge {
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .hint-box {
+      background: var(--tertiary-soft);
+      border-left: 4px solid var(--tertiary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .hint-box.visible { display: block; }
+
+    .solution-box {
+      background: var(--secondary-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .solution-box.visible { display: block; }
+
+    .hint-title,
+    .solution-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .hint-title { color: var(--tertiary-ink); }
+    .solution-title { color: var(--secondary); }
+
+    /* Certificate Section */
+    .certificate-section {
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .cert-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .cert-form-card {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .cert-form-card h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Live Certificate Preview */
+    .cert-preview-paper {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      border: 6px double var(--tertiary);
+      box-shadow: var(--shadow-gold);
+      position: relative;
+      display: grid;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .cert-inner-border {
+      border: 2px solid var(--secondary);
+      border-radius: 0.75rem;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .cert-academy-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .cert-heading {
+      font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .cert-student-name {
+      font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+      font-weight: 900;
+      color: var(--secondary);
+      border-bottom: 2px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-lg);
+      min-width: 60%;
+    }
+
+    .cert-summary-line {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    .cert-footer-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1.5px solid var(--outline-variant);
+      text-align: left;
+    }
+
+    .cert-sig-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .cert-sig-role {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cert-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-soft);
+      border: 2px solid var(--tertiary);
+      color: var(--tertiary-ink);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .sources-footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .concept-lab-grid,
+      .cert-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .hero-band,
+      .module-section,
+      .certificate-section {
+        padding: var(--space-lg);
+      }
+      .crest-frame {
+        width: 120px;
+        height: 134px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #snow-canvas {
+        display: none;
+      }
+    }
+
+    @media print {
+      #snow-canvas,
+      .hero-band,
+      .kpi-grid,
+      .module-nav,
+      .module-section,
+      .cert-form-card,
+      .sources-footer {
+        display: none !important;
+      }
+      .certificate-section {
+        background: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .cert-layout {
+        grid-template-columns: 1fr !important;
+      }
+      .cert-preview-paper {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-band">
+      <div class="hero-top-row">
+        <div class="academy-badge">
+          <i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i>
+          <span>Outwood Academy North Pole · Winter Term Revision</span>
+        </div>
+        <div class="hero-controls">
+          <button type="button" class="btn btn-ghost-light" id="snow-toggle-btn" onclick="cycleSnowIntensity()">
+            <i data-lucide="snowflake" aria-hidden="true" width="18" height="18"></i>
+            <span id="snow-toggle-label">Snowfall: Festive Blizzard</span>
+          </button>
+          <button type="button" class="btn btn-ghost-light" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-main-grid">
+        <div class="crest-frame" aria-label="Outwood Academy North Pole Crest">
+          <!-- Custom SVG Logo/Crest for Outwood Academy North Pole -->
+          <svg viewBox="0 0 180 200" width="144" height="160" role="img" aria-label="Outwood Academy North Pole official crest">
+            <defs>
+              <linearGradient id="crest-shield" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--secondary);" />
+                <stop offset="55%" style="stop-color: var(--crest-mid);" />
+                <stop offset="100%" style="stop-color: var(--primary);" />
+              </linearGradient>
+              <linearGradient id="crest-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--crest-gold-light);" />
+                <stop offset="100%" style="stop-color: var(--tertiary);" />
+              </linearGradient>
+            </defs>
+            <!-- Shield body -->
+            <path d="M20,26 L160,26 L160,104 C160,148 90,184 90,184 C90,184 20,148 20,104 Z" fill="url(#crest-shield)" stroke="url(#crest-gold)" stroke-width="5"/>
+            <!-- Diagonal festive sash -->
+            <path d="M23,82 L157,54 L157,78 L23,106 Z" fill="url(#crest-gold)" opacity="0.92"/>
+            <!-- North Star -->
+            <polygon points="90,34 95,48 110,48 98,57 103,72 90,63 77,72 82,57 70,48 85,48" fill="var(--on-primary)"/>
+            <!-- Coordinate Axes inside shield -->
+            <line x1="90" y1="90" x2="90" y2="162" stroke="var(--tertiary-soft)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="48" y1="126" x2="132" y2="126" stroke="var(--tertiary-soft)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Linear graph line y = mx + c -->
+            <line x1="52" y1="154" x2="128" y2="96" stroke="var(--crest-gold-light)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="90" cy="126" r="5" fill="var(--on-primary)"/>
+            <circle cx="116" cy="105" r="5" fill="var(--pine-soft)" stroke="var(--pine)" stroke-width="2"/>
+            <!-- Holly leaves & berries at crest base -->
+            <path d="M62,174 C50,164 46,178 58,184 C68,186 72,178 62,174 Z" fill="var(--pine)" stroke="var(--tertiary-soft)" stroke-width="1.2"/>
+            <path d="M118,174 C130,164 134,178 122,184 C112,186 108,178 118,174 Z" fill="var(--pine)" stroke="var(--tertiary-soft)" stroke-width="1.2"/>
+            <circle cx="90" cy="182" r="5.5" fill="var(--primary)" stroke="var(--crest-gold-light)" stroke-width="1.5"/>
+            <circle cx="81" cy="179" r="4.5" fill="var(--primary)" stroke="var(--crest-gold-light)" stroke-width="1.5"/>
+            <circle cx="99" cy="179" r="4.5" fill="var(--primary)" stroke="var(--crest-gold-light)" stroke-width="1.5"/>
+            <!-- Banner ribbon -->
+            <rect x="34" y="8" width="112" height="22" rx="11" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="90" y="23" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" font-weight="900" fill="var(--secondary)" letter-spacing="1.2">OUTWOOD N. POLE</text>
+          </svg>
+        </div>
+
+        <div class="hero-copy">
+          <h1>Algebra 14 <em>North Pole</em> Revision Mission</h1>
+          <p class="hero-lede">
+            Welcome to Outwood Academy North Pole! Mr Scott, Head of Elf Operations, needs every Elf Scholar to master all 10 lessons of Algebra 14 — from sleigh-path coordinates to inverse wrapping functions — before Christmas Eve dispatch.
+          </p>
+          <div class="formula-strip">
+            <span class="formula-chip">Estimated time: ~60 mins</span>
+            <span class="formula-chip">8 Interactive Modules (L1–L10)</span>
+            <span class="formula-chip">Hint unlocks after 1 attempt</span>
+            <span class="formula-chip">Full solution unlocks &amp; locks after 3 attempts</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Progress & Scoreboard -->
+    <section class="kpi-grid" aria-label="Revision Progress Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Questions Completed</span>
+        <span class="kpi-value" id="kpi-completed">0 / 24</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="overall-progress-bar"></div>
+        </div>
+        <span class="kpi-sub" id="kpi-percent-label">0% of your revision route complete</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Correct Answers</span>
+        <span class="kpi-value" id="kpi-score">0 / 24</span>
+        <span class="kpi-sub">First-time and hint-assisted marks</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Modules Mastered</span>
+        <span class="kpi-value" id="kpi-modules">0 / 8</span>
+        <span class="kpi-sub">All 3 questions completed per topic</span>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Elf Scholar Rank</span>
+        <span class="kpi-value" id="kpi-rank">Apprentice Elf</span>
+        <span class="kpi-sub">Reach 24/24 completed for your certificate</span>
+      </div>
+    </section>
+
+    <!-- Quick Module Navigation -->
+    <nav class="module-nav" aria-label="Jump to Algebra 14 Lesson">
+      <span class="module-nav-title">Route Map:</span>
+      <a class="nav-pill" id="nav-mod-1" href="#mod-1">L1: Coordinates on a Line</a>
+      <a class="nav-pill" id="nav-mod-2" href="#mod-2">L2: Gradients &amp; Intercepts</a>
+      <a class="nav-pill" id="nav-mod-3" href="#mod-3">L3: Parallel &amp; Perpendicular</a>
+      <a class="nav-pill" id="nav-mod-4" href="#mod-4">L4–5: Equations from Graphs &amp; Points</a>
+      <a class="nav-pill" id="nav-mod-5" href="#mod-5">L6: Lines Through a Point</a>
+      <a class="nav-pill" id="nav-mod-6" href="#mod-6">L7: Inequalities &amp; Regions</a>
+      <a class="nav-pill" id="nav-mod-7" href="#mod-7">L8: Function Notation</a>
+      <a class="nav-pill" id="nav-mod-8" href="#mod-8">L9–10: Inverse &amp; Composite</a>
+      <a class="nav-pill" href="#certificate-zone">Certificate Studio</a>
+    </nav>
+
+    <!-- MODULE 1: L1 -->
+    <section class="module-section" id="mod-1">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lesson 1</span>
+            <span class="time-tag">~6 mins</span>
+          </div>
+          <h2>Does a Coordinate Lie on a Line?</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-1">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            Every coordinate pair \((x, y)\) represents an \(x\)-value (horizontal) and a \(y\)-value (vertical). A point lies on a straight line <strong>if and only if</strong> substituting its \(x\) and \(y\) values makes both sides of the equation balance equally.
+          </p>
+          <div class="rule-callout">
+            <strong>Sleigh Check Method:</strong> Substitute \(x\) into the right-hand side (or both sides for \(ax + by = c\)). If the Left-Hand Side equals the Right-Hand Side (\(\text{LHS} = \text{RHS}\)), the coordinate lies on the line!
+          </div>
+          <p>
+            For example, to test whether \((4, 7)\) lies on \(y = 2x - 1\): substitute \(x = 4\) to get \(2(4) - 1 = 7\). Since \(y = 7\), the point is on the line.
+          </p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="compass" aria-hidden="true" width="18" height="18"></i>
+              <span>Interactive Sleigh Path Tester: \(y = 2x - 1\)</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab1-x">Test \(x\)-coordinate</label>
+              <input type="range" id="lab1-x" min="-4" max="5" step="1" value="3" oninput="updateLab1()">
+            </div>
+            <div class="control-field">
+              <label for="lab1-y">Test \(y\)-coordinate</label>
+              <input type="range" id="lab1-y" min="-6" max="8" step="1" value="5" oninput="updateLab1()">
+            </div>
+          </div>
+          <div class="lab-readout" id="lab1-readout">Testing (3, 5): RHS = 2(3) - 1 = 5. Matches y = 5 — On the line!</div>
+          <div class="svg-graph-box" id="lab1-svg"></div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-1"></div>
+    </section>
+
+    <!-- MODULE 2: L2 -->
+    <section class="module-section" id="mod-2">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lesson 2</span>
+            <span class="time-tag">~8 mins</span>
+          </div>
+          <h2>Gradient, y-Intercept &amp; x-Intercept (Including Rearrangement)</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-2">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            When a straight-line equation is written in the form \(y = mx + c\), you can read two key features straight away:
+          </p>
+          <div class="rule-callout">
+            <strong>Key Features of \(y = mx + c\):</strong><br>
+            &bull; <strong>Gradient (\(m\))</strong>: the coefficient of \(x\) (how much \(y\) rises for every 1 unit right).<br>
+            &bull; <strong>y-intercept</strong>: the point \((0, c)\), where \(x = 0\).<br>
+            &bull; <strong>x-intercept</strong>: set \(y = 0\) and solve for \(x\), giving \((x, 0)\).
+          </div>
+          <p>
+            If an equation is given in rearranged form such as \(3x + 2y = 12\), isolate \(y\) first by subtracting \(3x\) and dividing every term by \(2\) to get \(y = -\frac{3}{2}x + 6\).
+          </p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="sliders" aria-hidden="true" width="18" height="18"></i>
+              <span>Gradient &amp; Intercept Explorer</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab2-m">Gradient \(m\)</label>
+              <input type="range" id="lab2-m" min="-3" max="3" step="0.5" value="2" oninput="updateLab2()">
+            </div>
+            <div class="control-field">
+              <label for="lab2-c">y-intercept \(c\)</label>
+              <input type="range" id="lab2-c" min="-4" max="4" step="1" value="2" oninput="updateLab2()">
+            </div>
+          </div>
+          <div class="lab-readout" id="lab2-readout">Equation: y = 2x + 2 | y-intercept: (0, 2) | x-intercept: (-1, 0)</div>
+          <div class="svg-graph-box" id="lab2-svg"></div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-2"></div>
+    </section>
+
+    <!-- MODULE 3: L3 -->
+    <section class="module-section" id="mod-3">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lesson 3</span>
+            <span class="time-tag">~7 mins</span>
+          </div>
+          <h2>Parallel &amp; Perpendicular Lines</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-3">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            To compare two lines, always rearrange both into \(y = mx + c\) first so you can compare their gradients \(m_1\) and \(m_2\).
+          </p>
+          <div class="rule-callout">
+            <strong>Parallel Lines:</strong> Have the <strong>exact same gradient</strong> (\(m_1 = m_2\)). They never meet, like twin sleigh runners.<br>
+            <strong>Perpendicular Lines:</strong> Meet at \(90^\circ\). Their gradients are <strong>negative reciprocals</strong>: \(m_1 \times m_2 = -1\), so \(m_2 = -\frac{1}{m_1}\).
+          </div>
+          <p>
+            Tip: Flip the fraction and change the sign! For \(m_1 = \frac{2}{3}\), the perpendicular gradient is \(m_2 = -\frac{3}{2}\). For \(m_1 = -4 = -\frac{4}{1}\), the perpendicular gradient is \(+\frac{1}{4}\).
+          </p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="git-compare" aria-hidden="true" width="18" height="18"></i>
+              <span>Parallel vs Perpendicular Visualiser</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab3-m">Line 1 Gradient \(m_1\)</label>
+              <select id="lab3-m" onchange="updateLab3()">
+                <option value="2">m₁ = 2</option>
+                <option value="0.5">m₁ = 1/2 (0.5)</option>
+                <option value="-3">m₁ = -3</option>
+                <option value="-0.5">m₁ = -1/2 (-0.5)</option>
+              </select>
+            </div>
+            <div class="control-field">
+              <label for="lab3-mode">Line 2 Relationship</label>
+              <select id="lab3-mode" onchange="updateLab3()">
+                <option value="parallel">Parallel (m₂ = m₁)</option>
+                <option value="perp">Perpendicular (m₂ = -1 / m₁)</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-readout" id="lab3-readout">Line 1: y = 2x + 1 | Parallel Line 2: y = 2x - 2 (m₁ = m₂ = 2)</div>
+          <div class="svg-graph-box" id="lab3-svg"></div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-3"></div>
+    </section>
+
+    <!-- MODULE 4: L4/5 -->
+    <section class="module-section" id="mod-4">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lessons 4 &amp; 5</span>
+            <span class="time-tag">~8 mins</span>
+          </div>
+          <h2>Finding the Equation of a Line from a Graph or Two Points</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-4">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            Whether you are reading two neat grid intersections from a graph or given two coordinates \((x_1, y_1)\) and \((x_2, y_2)\), the two-step recipe is identical:
+          </p>
+          <div class="rule-callout">
+            <strong>Step 1 — Gradient:</strong> \(m = \dfrac{y_2 - y_1}{x_2 - x_1} = \dfrac{\text{Change in } y}{\text{Change in } x}\).<br>
+            <strong>Step 2 — Find \(c\):</strong> Substitute \(m\) and either coordinate \((x_1, y_1)\) into \(y = mx + c\) and solve for \(c\).
+          </div>
+          <p>
+            Always watch negative signs when subtracting! Writing brackets around negative numbers, e.g. \(3 - (-2) = 5\), stops sign slips.
+          </p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="route" aria-hidden="true" width="18" height="18"></i>
+              <span>Two-Depot Route Builder</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab4-preset">Choose Two Toy Depots</label>
+              <select id="lab4-preset" onchange="updateLab4()">
+                <option value="0">A(1, 3) and B(3, 7)</option>
+                <option value="1">A(-2, 5) and B(2, -3)</option>
+                <option value="2">A(-4, 1) and B(4, 5)</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-readout" id="lab4-readout">m = (7 - 3) / (3 - 1) = 4 / 2 = 2 | c = 1 | Equation: y = 2x + 1</div>
+          <div class="svg-graph-box" id="lab4-svg"></div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-4"></div>
+    </section>
+
+    <!-- MODULE 5: L6 -->
+    <section class="module-section" id="mod-5">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lesson 6</span>
+            <span class="time-tag">~8 mins</span>
+          </div>
+          <h2>Parallel &amp; Perpendicular Lines Through a Specified Point</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-5">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            To find the equation of a new line that is parallel or perpendicular to a given line and passes through a specific point \((x_1, y_1)\):
+          </p>
+          <div class="rule-callout">
+            <strong>Three-Step North Pole Routing:</strong><br>
+            1. Rearrange the given line to find its gradient \(m_{\text{given}}\).<br>
+            2. Choose your new gradient: \(m = m_{\text{given}}\) (parallel) or \(m = -\frac{1}{m_{\text{given}}}\) (perpendicular).<br>
+            3. Substitute \(m\) and the target point \((x_1, y_1)\) into \(y = mx + c\) to calculate \(c\).
+          </div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="navigation" aria-hidden="true" width="18" height="18"></i>
+              <span>Rerouting Simulator: Given \(y = 2x - 1\)</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab5-type">Route Type</label>
+              <select id="lab5-type" onchange="updateLab5()">
+                <option value="parallel">Parallel through (2, 1)</option>
+                <option value="perp">Perpendicular through (4, 1)</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-readout" id="lab5-readout">m = 2, point (2, 1): 1 = 2(2) + c -> c = -3 -> y = 2x - 3</div>
+          <div class="svg-graph-box" id="lab5-svg"></div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-5"></div>
+    </section>
+
+    <!-- MODULE 6: L7 -->
+    <section class="module-section" id="mod-6">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lesson 7</span>
+            <span class="time-tag">~8 mins</span>
+          </div>
+          <h2>Linear Inequalities &amp; Shaded Regions</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-6">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            Inequalities describe whole regions of coordinates rather than a single line. Look carefully at both the boundary style and which side is shaded:
+          </p>
+          <div class="rule-callout">
+            <strong>Boundary Style:</strong> Solid line for \(\le\) or \(\ge\) (boundary included); Dashed line for \(&lt;\) or \(&gt;\) (boundary excluded).<br>
+            <strong>Which Side?</strong> For \(y &gt; mx + c\) or \(y \ge mx + c\), shade <strong>above</strong> the line. For \(y &lt; mx + c\) or \(y \le mx + c\), shade <strong>below</strong>. Or test \((0, 0)\) to check if it makes the inequality true!
+          </div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="layers" aria-hidden="true" width="18" height="18"></i>
+              <span>Elf Safety Zone Region Explorer</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab6-ineq">Inequality on \(y\) vs \(x + 1\)</label>
+              <select id="lab6-ineq" onchange="updateLab6()">
+                <option value="gte">y ≥ x + 1 (Solid, Above)</option>
+                <option value="gt">y &gt; x + 1 (Dashed, Above)</option>
+                <option value="lte">y ≤ x + 1 (Solid, Below)</option>
+                <option value="lt">y &lt; x + 1 (Dashed, Below)</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-readout" id="lab6-readout">Boundary: Solid line (included). Test (0, 0): 0 ≥ 1 is False — shade above!</div>
+          <div class="svg-graph-box" id="lab6-svg"></div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-6"></div>
+    </section>
+
+    <!-- MODULE 7: L8 -->
+    <section class="module-section" id="mod-7">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lesson 8</span>
+            <span class="time-tag">~7 mins</span>
+          </div>
+          <h2>Function Notation: \(f(x)+g(x)\), \(2f(x)\), \(f(3x)\)</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-7">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            Function notation \(f(x) = 3x - 2\) names a rule: take whatever is inside the brackets, multiply by \(3\), then subtract \(2\).
+          </p>
+          <div class="rule-callout">
+            <strong>Three Key Transformations:</strong><br>
+            &bull; <strong>\(2f(x)\)</strong>: multiply the entire output of \(f(x)\) by \(2\) &rarr; \(2(3x - 2) = 6x - 4\).<br>
+            &bull; <strong>\(f(3x)\)</strong>: replace every \(x\) inside \(f\) with \(3x\) &rarr; \(3(3x) - 2 = 9x - 2\).<br>
+            &bull; <strong>\(f(x) + g(x)\)</strong>: add the two expressions and collect like terms.
+          </div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="cpu" aria-hidden="true" width="18" height="18"></i>
+              <span>Elf Wrapping Machine: \(f(x) = 2x + 3\)</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab7-x">Input value \(x\)</label>
+              <input type="range" id="lab7-x" min="-3" max="5" step="1" value="2" oninput="updateLab7()">
+            </div>
+          </div>
+          <div class="lab-readout" id="lab7-readout">
+            x = 2 &rarr; f(2) = 7 | 2f(2) = 14 | f(3 &times; 2) = f(6) = 15
+          </div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-7"></div>
+    </section>
+
+    <!-- MODULE 8: L9/10 -->
+    <section class="module-section" id="mod-8">
+      <div class="module-header">
+        <div>
+          <div class="module-kicker-row">
+            <span class="lesson-tag">Lessons 9 &amp; 10</span>
+            <span class="time-tag">~8 mins</span>
+          </div>
+          <h2>Inverse Functions \(f^{-1}(x)\), Composite \(fg(x)\) vs \(gf(x)\) &amp; Equations</h2>
+        </div>
+        <span class="module-status-pill" id="status-mod-8">0 / 3 Done</span>
+      </div>
+
+      <div class="concept-lab-grid">
+        <div class="concept-notes">
+          <p>
+            <strong>Inverse functions \(f^{-1}(x)\)</strong> undo \(f(x)\): write \(y = f(x)\), swap \(x\) and \(y\) (or rearrange to make \(x\) the subject), then write the result in terms of \(x\).
+          </p>
+          <div class="rule-callout">
+            <strong>Composite Order Matters!</strong><br>
+            &bull; <strong>\(fg(x) = f(g(x))\)</strong>: apply \(g\) <em>first</em>, then feed that result into \(f\).<br>
+            &bull; <strong>\(gf(x) = g(f(x))\)</strong>: apply \(f\) <em>first</em>, then feed that result into \(g\).<br>
+            &bull; To solve \(fg(x) = k\), build \(fg(x)\) first and solve the resulting equation (or apply \(f^{-1}\) to both sides!).
+          </div>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <h3 class="lab-title">
+              <i data-lucide="repeat" aria-hidden="true" width="18" height="18"></i>
+              <span>Pipeline Comparison: \(f(x)=2x+1\), \(g(x)=x^2\)</span>
+            </h3>
+          </div>
+          <div class="lab-controls">
+            <div class="control-field">
+              <label for="lab8-x">Input value \(x\)</label>
+              <input type="range" id="lab8-x" min="-3" max="4" step="1" value="3" oninput="updateLab8()">
+            </div>
+          </div>
+          <div class="lab-readout" id="lab8-readout">
+            x = 3 &rarr; fg(3) = f(9) = 19, whereas gf(3) = g(7) = 49. Notice fg(x) &ne; gf(x)!
+          </div>
+        </div>
+      </div>
+
+      <div class="questions-grid" id="questions-mod-8"></div>
+    </section>
+
+    <!-- Certificate Studio -->
+    <section class="certificate-section" id="certificate-zone">
+      <div>
+        <div class="academy-badge">
+          <i data-lucide="award" aria-hidden="true" width="16" height="16"></i>
+          <span>Official Elf Operations Commendation</span>
+        </div>
+        <h2 style="font-size: var(--headline-size); font-weight: 900; margin: var(--space-sm) 0 var(--space-xs) 0;">
+          Claim Your Outwood Academy North Pole Certificate
+        </h2>
+        <p style="margin: 0; max-width: 65ch; color: var(--primary-container);">
+          Enter your name below to preview your personalised Algebra 14 certificate issued by Mr Scott, Head of Elf Operations, and export it as a PDF or PNG.
+        </p>
+      </div>
+
+      <div class="cert-layout">
+        <div class="cert-form-card">
+          <h3>Personalise &amp; Export</h3>
+          <div class="input-group">
+            <label for="student-name-input">Elf Scholar Full Name</label>
+            <input type="text" id="student-name-input" placeholder="e.g. Alex Taylor" maxlength="48" oninput="updateCertificateName(this.value)">
+          </div>
+          <div class="lab-readout" id="cert-eligibility-note">
+            Progress recorded: 0 / 24 questions completed (0 correct). Complete all 24 questions for Golden Reindeer Honours!
+          </div>
+          <div class="cert-actions">
+            <button type="button" class="btn btn-primary" onclick="downloadCertificatePDF()">
+              <i data-lucide="file-down" aria-hidden="true" width="18" height="18"></i>
+              <span>Download PDF Certificate</span>
+            </button>
+            <button type="button" class="btn btn-gold" onclick="downloadCertificatePNG()">
+              <i data-lucide="image" aria-hidden="true" width="18" height="18"></i>
+              <span>Download PNG Image</span>
+            </button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">
+              <i data-lucide="printer" aria-hidden="true" width="18" height="18"></i>
+              <span>Print</span>
+            </button>
+          </div>
+          <div class="feedback-banner" id="cert-download-status" role="status"></div>
+        </div>
+
+        <!-- Live Certificate Preview -->
+        <div class="cert-preview-paper" id="cert-preview">
+          <div class="cert-inner-border">
+            <svg viewBox="0 0 180 200" width="76" height="84" aria-hidden="true">
+              <path d="M20,26 L160,26 L160,104 C160,148 90,184 90,184 C90,184 20,148 20,104 Z" fill="var(--secondary)" stroke="var(--tertiary)" stroke-width="6"/>
+              <path d="M23,82 L157,54 L157,78 L23,106 Z" fill="var(--tertiary)"/>
+              <polygon points="90,34 95,48 110,48 98,57 103,72 90,63 77,72 82,57 70,48 85,48" fill="var(--on-primary)"/>
+              <line x1="52" y1="154" x2="128" y2="96" stroke="var(--tertiary-soft)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="90" cy="182" r="6" fill="var(--primary)" stroke="var(--tertiary)" stroke-width="2"/>
+            </svg>
+            <div class="cert-academy-title">Outwood Academy North Pole · Mathematics Department</div>
+            <h3 class="cert-heading">Certificate of Algebra 14 Mastery</h3>
+            <div>This festive commendation is proudly awarded to</div>
+            <div class="cert-student-name" id="cert-preview-name">Your Name Here</div>
+            <p class="cert-summary-line" id="cert-preview-summary">
+              For completing the Algebra 14 Christmas Revision Programme (Lessons 1–10: Straight-Line Graphs, Parallel &amp; Perpendicular Lines, Inequalities &amp; Functions), achieving 0 / 24 correct answers.
+            </p>
+            <div class="cert-seal" id="cert-preview-seal">
+              <i data-lucide="award" aria-hidden="true" width="15" height="15"></i>
+              <span>Apprentice Elf · 16 December 2026</span>
+            </div>
+
+            <div class="cert-footer-row">
+              <div>
+                <div class="cert-sig-name">Mr Scott</div>
+                <div class="cert-sig-role">Head of Elf Operations · Outwood North Pole</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-weight: 800; color: var(--secondary);" id="cert-preview-date">16 December 2026</div>
+                <div class="cert-sig-role">Verified North Pole Dispatch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      Crafted for Outwood Academy North Pole from Algebra 14 curriculum decks (Lessons 1 to 10: Coordinates on a Line, Gradients &amp; Intercepts, Parallel &amp; Perpendicular Lines, Equations of Lines, Linear Inequalities, Function Notation, and Inverse &amp; Composite Functions).
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. QUESTION BANK — 24 Questions across Lessons 1–10 (8 Modules x 3 Qs)
+    // =========================================================================
+    const QUESTIONS = [
+      // MODULE 1: L1 - Does a coordinate lie on a line?
+      {
+        id: 'q1_1',
+        module: 1,
+        label: 'Question 1.1',
+        type: 'mcq',
+        prompt: `Does the coordinate (3, 10) lie on the line y = 4x - 2?`,
+        options: ['Yes, it lies on the line', 'No, it does not lie on the line'],
+        answer: 'Yes, it lies on the line',
+        hint: `Substitute x = 3 into y = 4x - 2. What is 4(3) - 2, and does it match y = 10?`,
+        solution: `Substitute x = 3 into y = 4x - 2: y = 4(3) - 2 = 12 - 2 = 10. Since the calculated y-value (10) matches the coordinate's y-value (10), (3, 10) lies on the line.`
+      },
+      {
+        id: 'q1_2',
+        module: 1,
+        label: 'Question 1.2',
+        type: 'mcq',
+        prompt: `Which of these coordinates lies on the line 2x + 3y = 12?`,
+        options: ['(2, 3)', '(3, 2)', '(6, 2)', '(-3, 4)'],
+        answer: '(3, 2)',
+        hint: `Test each pair in 2x + 3y. You are looking for the pair whose LHS totals exactly 12.`,
+        solution: `Check (3, 2): 2(3) + 3(2) = 6 + 6 = 12, which matches the RHS! For the others: (2, 3) gives 13, (6, 2) gives 18, and (-3, 4) gives 6.`
+      },
+      {
+        id: 'q1_3',
+        module: 1,
+        label: 'Question 1.3',
+        type: 'text',
+        inputLabel: 'Value of k',
+        placeholder: 'e.g. 5',
+        prompt: `The point (k, 11) lies on the line y = 3x - 4. Find the value of k.`,
+        accepted: ['5', 'k=5', 'k = 5'],
+        hint: `Replace y with 11 and x with k in y = 3x - 4, then solve 11 = 3k - 4.`,
+        solution: `Substitute (k, 11) into y = 3x - 4:\n11 = 3k - 4\nAdd 4 to both sides: 15 = 3k\nDivide by 3: k = 5.`
+      },
+
+      // MODULE 2: L2 - Gradient, y-intercept, x-intercept (inc. rearrangement)
+      {
+        id: 'q2_1',
+        module: 2,
+        label: 'Question 2.1',
+        type: 'text',
+        inputLabel: 'Gradient (m)',
+        placeholder: 'e.g. -2',
+        prompt: `Rearrange 2x + y = 7 into the form y = mx + c and state the gradient m.`,
+        accepted: ['-2', 'm=-2', 'm = -2'],
+        hint: `Subtract 2x from both sides so y is on its own. The coefficient of x is the gradient.`,
+        solution: `2x + y = 7\nSubtract 2x: y = -2x + 7.\nComparing with y = mx + c, the gradient is m = -2.`
+      },
+      {
+        id: 'q2_2',
+        module: 2,
+        label: 'Question 2.2',
+        type: 'text',
+        inputLabel: 'y-intercept as (x, y)',
+        placeholder: 'e.g. (0, 4)',
+        prompt: `Find the coordinates of the y-intercept of the line 3y - 6x = 12.`,
+        accepted: ['(0,4)', '(0, 4)'],
+        hint: `Rearrange 3y - 6x = 12 into y = mx + c (or set x = 0 and solve 3y = 12).`,
+        solution: `Set x = 0: 3y = 12, so y = 4. (Or rearrange: 3y = 6x + 12, so y = 2x + 4). Therefore the y-intercept is (0, 4).`
+      },
+      {
+        id: 'q2_3',
+        module: 2,
+        label: 'Question 2.3',
+        type: 'text',
+        inputLabel: 'x-intercept as (x, y)',
+        placeholder: 'e.g. (6, 0)',
+        prompt: `Find the coordinates of the x-intercept of the line 2x + 5y = 12.`,
+        accepted: ['(6,0)', '(6, 0)'],
+        hint: `Every point on the x-axis has y = 0. Substitute y = 0 into 2x + 5y = 12 and solve for x.`,
+        solution: `At the x-intercept, y = 0:\n2x + 5(0) = 12\n2x = 12\nx = 6.\nSo the x-intercept is (6, 0).`
+      },
+
+      // MODULE 3: L3 - Parallel & Perpendicular lines
+      {
+        id: 'q3_1',
+        module: 3,
+        label: 'Question 3.1',
+        type: 'mcq',
+        prompt: `Which line is parallel to y = 3x - 5?`,
+        options: ['y = -3x + 5', '2y = 6x + 4', 'y = (1/3)x - 5', '3y = x + 9'],
+        answer: '2y = 6x + 4',
+        hint: `Rearrange the options into y = mx + c and look for the one with gradient m = 3.`,
+        solution: `Divide 2y = 6x + 4 by 2 to get y = 3x + 2. Since its gradient is m = 3 (matching y = 3x - 5), it is parallel!`
+      },
+      {
+        id: 'q3_2',
+        module: 3,
+        label: 'Question 3.2',
+        type: 'text',
+        inputLabel: 'Perpendicular gradient',
+        placeholder: 'e.g. -3/2 or -1.5',
+        prompt: `Line A has equation y = (2/3)x + 4. What is the gradient of a line perpendicular to Line A?`,
+        accepted: ['-3/2', '-1.5', 'm=-3/2', 'm = -3/2', '-1.50'],
+        hint: `Use the negative reciprocal rule: flip the fraction 2/3 upside down and change the sign.`,
+        solution: `Line A has gradient m₁ = 2/3. The negative reciprocal is m₂ = -1 / (2/3) = -3/2 (or -1.5). Check: (2/3) × (-3/2) = -1.`
+      },
+      {
+        id: 'q3_3',
+        module: 3,
+        label: 'Question 3.3',
+        type: 'mcq',
+        prompt: `Are the lines y = 4x + 1 and x + 4y = 8 parallel, perpendicular, or neither?`,
+        options: ['Parallel', 'Perpendicular', 'Neither'],
+        answer: 'Perpendicular',
+        hint: `Rearrange x + 4y = 8 into y = mx + c first, then multiply the two gradients together.`,
+        solution: `Line 1 has m₁ = 4. Rearranging x + 4y = 8 gives 4y = -x + 8, so y = -(1/4)x + 2, giving m₂ = -1/4. Since 4 × (-1/4) = -1, the lines are perpendicular.`
+      },
+
+      // MODULE 4: L4/5 - Equation from graph or two coordinates
+      {
+        id: 'q4_1',
+        module: 4,
+        label: 'Question 4.1',
+        type: 'text',
+        inputLabel: 'Equation of the line',
+        placeholder: 'e.g. y = 2x + 1',
+        prompt: `Read the gradient and y-intercept from the plotted sleigh path below and write its equation in the form y = mx + c.`,
+        diagramId: 'q4_1_graph',
+        accepted: ['y=2x+1', 'y = 2x + 1'],
+        hint: `Look at where the line crosses the y-axis for c, then count how many units up it goes for every 1 unit right.`,
+        solution: `The line crosses the y-axis at (0, 1), so c = 1. Moving from (0, 1) to (2, 5): rise = 4, run = 2, so m = 4/2 = 2. Equation: y = 2x + 1.`
+      },
+      {
+        id: 'q4_2',
+        module: 4,
+        label: 'Question 4.2',
+        type: 'text',
+        inputLabel: 'Equation of the line',
+        placeholder: 'e.g. y = 3x - 1',
+        prompt: `Find the equation of the straight line passing through (1, 2) and (4, 11).`,
+        accepted: ['y=3x-1', 'y = 3x - 1'],
+        hint: `First calculate m = (11 - 2) / (4 - 1). Then substitute (1, 2) into y = mx + c to find c.`,
+        solution: `Step 1: m = (11 - 2) / (4 - 1) = 9 / 3 = 3.\nStep 2: Substitute (1, 2) into y = 3x + c:\n2 = 3(1) + c -> c = -1.\nEquation: y = 3x - 1.`
+      },
+      {
+        id: 'q4_3',
+        module: 4,
+        label: 'Question 4.3',
+        type: 'text',
+        inputLabel: 'Equation of the line',
+        placeholder: 'e.g. y = -2x + 3',
+        prompt: `Find the equation of the straight line passing through (-2, 7) and (3, -3).`,
+        accepted: ['y=-2x+3', 'y = -2x + 3', 'y=3-2x', 'y = 3 - 2x'],
+        hint: `Watch your negative signs! m = (-3 - 7) / (3 - (-2)).`,
+        solution: `Step 1: m = (-3 - 7) / (3 - (-2)) = -10 / 5 = -2.\nStep 2: Substitute (3, -3) into y = -2x + c:\n-3 = -2(3) + c -> -3 = -6 + c -> c = 3.\nEquation: y = -2x + 3.`
+      },
+
+      // MODULE 5: L6 - Parallel & perpendicular through a given point
+      {
+        id: 'q5_1',
+        module: 5,
+        label: 'Question 5.1',
+        type: 'text',
+        inputLabel: 'Equation of parallel line',
+        placeholder: 'e.g. y = 4x - 5',
+        prompt: `Find the equation of the line parallel to y = 4x + 7 that passes through the point (2, 3).`,
+        accepted: ['y=4x-5', 'y = 4x - 5'],
+        hint: `Parallel lines keep the same gradient m = 4. Substitute (2, 3) into y = 4x + c.`,
+        solution: `Parallel gradient m = 4. Substitute (2, 3) into y = 4x + c:\n3 = 4(2) + c\n3 = 8 + c -> c = -5.\nEquation: y = 4x - 5.`
+      },
+      {
+        id: 'q5_2',
+        module: 5,
+        label: 'Question 5.2',
+        type: 'text',
+        inputLabel: 'Equation of perpendicular line',
+        placeholder: 'e.g. y = -0.5x + 6',
+        prompt: `Find the equation of the line perpendicular to y = 2x - 3 that passes through (4, 4). Give your answer in y = mx + c form (use -1/2 or -0.5).`,
+        accepted: ['y=-0.5x+6', 'y = -0.5x + 6', 'y=-1/2x+6', 'y = -1/2x + 6', 'y=-(1/2)x+6', 'y = -(1/2)x + 6'],
+        hint: `The perpendicular gradient to m = 2 is -1/2. Substitute x = 4, y = 4 into y = (-1/2)x + c.`,
+        solution: `Perpendicular gradient m = -1/2 (-0.5).\nSubstitute (4, 4): 4 = -0.5(4) + c\n4 = -2 + c -> c = 6.\nEquation: y = -0.5x + 6 (or y = -(1/2)x + 6).`
+      },
+      {
+        id: 'q5_3',
+        module: 5,
+        label: 'Question 5.3',
+        type: 'text',
+        inputLabel: 'Equation of perpendicular line',
+        placeholder: 'e.g. y = 2x - 1',
+        prompt: `Find the equation of the line perpendicular to x + 2y = 10 that passes through (3, 5).`,
+        accepted: ['y=2x-1', 'y = 2x - 1'],
+        hint: `First rearrange x + 2y = 10 to find its gradient (-1/2), then take the negative reciprocal!`,
+        solution: `Rearrange x + 2y = 10: 2y = -x + 10, so y = -0.5x + 5 (gradient = -1/2).\nPerpendicular gradient m = 2.\nSubstitute (3, 5): 5 = 2(3) + c -> c = -1.\nEquation: y = 2x - 1.`
+      },
+
+      // MODULE 6: L7 - Inequalities & Shaded Regions
+      {
+        id: 'q6_1',
+        module: 6,
+        label: 'Question 6.1',
+        type: 'mcq',
+        prompt: `Which inequality represents the shaded region shown on the North Pole safety graph below?`,
+        diagramId: 'q6_1_graph',
+        options: ['y > x - 1', 'y ≥ x - 1', 'y < x - 1', 'y ≤ x - 1'],
+        answer: 'y > x - 1',
+        hint: `Check two things: Is the boundary line dashed or solid? And is the shading above or below the line?`,
+        solution: `The boundary line y = x - 1 is dashed (so strict > or <), and the shaded region is above the line (test (0, 2): 2 > 0 - 1 is true). So the inequality is y > x - 1.`
+      },
+      {
+        id: 'q6_2',
+        module: 6,
+        label: 'Question 6.2',
+        type: 'mcq',
+        prompt: `Which coordinate lies INSIDE the region defined by all three inequalities: x ≥ 1, y < 4, and y ≥ x?`,
+        options: ['(0, 2)', '(2, 4)', '(2, 3)', '(3, 2)'],
+        answer: '(2, 3)',
+        hint: `Check every inequality carefully: x must be at least 1, y must be strictly less than 4, and y must be at least x.`,
+        solution: `Test (2, 3): x = 2 ≥ 1 (True), y = 3 < 4 (True), y = 3 ≥ 2 (True)! Why the others fail: (0, 2) fails x ≥ 1; (2, 4) fails y < 4 (strict); (3, 2) fails y ≥ x.`
+      },
+      {
+        id: 'q6_3',
+        module: 6,
+        label: 'Question 6.3',
+        type: 'mcq',
+        prompt: `To shade the region satisfying 2x + y ≤ 6, should the boundary line be solid or dashed, and does (0, 0) lie inside the region?`,
+        options: [
+          'Solid line; (0, 0) is inside',
+          'Dashed line; (0, 0) is inside',
+          'Solid line; (0, 0) is outside',
+          'Dashed line; (0, 0) is outside'
+        ],
+        answer: 'Solid line; (0, 0) is inside',
+        hint: `The symbol ≤ includes "or equal to". Then substitute (0, 0) into 2x + y ≤ 6 to test if 0 ≤ 6 is true.`,
+        solution: `Because of ≤ ("less than or equal to"), the boundary is a solid line. Testing (0, 0): 2(0) + 0 = 0 ≤ 6 is True, so (0, 0) lies inside the region.`
+      },
+
+      // MODULE 7: L8 - Function notation f(x)+g(x), 2f(x), f(3x)
+      {
+        id: 'q7_1',
+        module: 7,
+        label: 'Question 7.1',
+        type: 'text',
+        inputLabel: 'Value of 2f(-3)',
+        placeholder: 'e.g. -14',
+        prompt: `Given f(x) = 3x + 2, calculate the value of 2f(-3).`,
+        accepted: ['-14'],
+        hint: `Find f(-3) first by substituting x = -3 into 3x + 2, then multiply your result by 2.`,
+        solution: `First, f(-3) = 3(-3) + 2 = -9 + 2 = -7.\nThen multiply by 2: 2f(-3) = 2 × (-7) = -14.`
+      },
+      {
+        id: 'q7_2',
+        module: 7,
+        label: 'Question 7.2',
+        type: 'text',
+        inputLabel: 'Simplified expression',
+        placeholder: 'e.g. 6x + 2',
+        prompt: `Given f(x) = 4x - 1 and g(x) = 2x + 3, find and simplify f(x) + g(x).`,
+        accepted: ['6x+2', '6x + 2', '2+6x', '2 + 6x'],
+        hint: `Add the x-terms together (4x + 2x) and add the number terms (-1 + 3).`,
+        solution: `f(x) + g(x) = (4x - 1) + (2x + 3) = (4x + 2x) + (-1 + 3) = 6x + 2.`
+      },
+      {
+        id: 'q7_3',
+        module: 7,
+        label: 'Question 7.3',
+        type: 'text',
+        inputLabel: 'Simplified expression',
+        placeholder: 'e.g. 15x - 4',
+        prompt: `Given f(x) = 5x - 4, find and simplify f(3x).`,
+        accepted: ['15x-4', '15x - 4'],
+        hint: `Do NOT multiply the -4 by 3! Replace only the x in 5x - 4 with (3x).`,
+        solution: `Replace x with (3x) inside f(x) = 5x - 4:\nf(3x) = 5(3x) - 4 = 15x - 4.`
+      },
+
+      // MODULE 8: L9/10 - Inverse & Composite Functions + Equations
+      {
+        id: 'q8_1',
+        module: 8,
+        label: 'Question 8.1',
+        type: 'text',
+        inputLabel: 'f⁻¹(x) expression',
+        placeholder: 'e.g. (x + 5)/2',
+        prompt: `Given f(x) = 2x - 5, find the inverse function f⁻¹(x).`,
+        accepted: ['(x+5)/2', '(x + 5)/2', '0.5x+2.5', '0.5x + 2.5', 'x/2+5/2', 'x/2 + 5/2', 'f^-1(x)=(x+5)/2'],
+        hint: `Write y = 2x - 5, add 5 to both sides, divide by 2, and replace y with x.`,
+        solution: `Let y = 2x - 5.\nAdd 5: y + 5 = 2x.\nDivide by 2: x = (y + 5)/2.\nSo f⁻¹(x) = (x + 5)/2 (or 0.5x + 2.5).`
+      },
+      {
+        id: 'q8_2',
+        module: 8,
+        label: 'Question 8.2',
+        type: 'text',
+        inputLabel: 'Value of fg(4)',
+        placeholder: 'e.g. 19',
+        prompt: `Given f(x) = 3x + 1 and g(x) = x + 2, calculate fg(4).`,
+        accepted: ['19'],
+        hint: `Work from the inside out: find g(4) first, then put that number into f.`,
+        solution: `First evaluate g(4) = 4 + 2 = 6.\nThen feed 6 into f: fg(4) = f(6) = 3(6) + 1 = 19. (Note: gf(4) would be g(13) = 15, showing order matters!)`
+      },
+      {
+        id: 'q8_3',
+        module: 8,
+        label: 'Question 8.3',
+        type: 'text',
+        inputLabel: 'Value of x',
+        placeholder: 'e.g. 4',
+        prompt: `Given f(x) = 2x + 3 and g(x) = x - 1, solve the equation fg(x) = 9.`,
+        accepted: ['4', 'x=4', 'x = 4'],
+        hint: `First find fg(x) = f(x - 1) = 2(x - 1) + 3, simplify it, and set it equal to 9.`,
+        solution: `fg(x) = f(x - 1) = 2(x - 1) + 3 = 2x - 2 + 3 = 2x + 1.\nSet equal to 9: 2x + 1 = 9\n2x = 8 -> x = 4.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      studentName: '',
+      snowLevel: 'blizzard', // 'blizzard' | 'gentle' | 'off'
+      questions: {}          // { [qId]: { attempts: 0, solved: false, locked: false, lastInput: '' } }
+    };
+
+    function getQState(qId) {
+      if (!appState.questions[qId]) {
+        appState.questions[qId] = { attempts: 0, solved: false, locked: false, lastInput: '' };
+      }
+      return appState.questions[qId];
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore transient host persistence errors
+      }
+    }
+
+    // =========================================================================
+    // 3. SVG GRAPH HELPERS (for Labs & Question Diagrams)
+    // =========================================================================
+    function buildGridSVG(min, max, drawContentFn) {
+      const size = 320;
+      const pad = 26;
+      const span = max - min;
+      const toPx = (val) => pad + ((val - min) / span) * (size - 2 * pad);
+      const toPy = (val) => size - pad - ((val - min) / span) * (size - 2 * pad);
+
+      let gridLines = '';
+      for (let i = min; i <= max; i++) {
+        const px = toPx(i);
+        const py = toPy(i);
+        const isZero = i === 0;
+        const stroke = isZero ? 'var(--on-surface)' : 'var(--outline-variant)';
+        const sw = isZero ? '2' : '1';
+        gridLines += `<line x1="${px}" y1="${pad}" x2="${px}" y2="${size - pad}" stroke="${stroke}" stroke-width="${sw}" />`;
+        gridLines += `<line x1="${pad}" y1="${py}" x2="${size - pad}" y2="${py}" stroke="${stroke}" stroke-width="${sw}" />`;
+        if (i !== 0 && i % 2 === 0) {
+          gridLines += `<text x="${px}" y="${toPy(0) + 13}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">${i}</text>`;
+          gridLines += `<text x="${toPx(0) - 7}" y="${py + 3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">${i}</text>`;
+        }
+      }
+      gridLines += `<text x="${size - pad + 10}" y="${toPy(0) + 4}" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">x</text>`;
+      gridLines += `<text x="${toPx(0) + 6}" y="${pad - 6}" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">y</text>`;
+
+      const extra = drawContentFn(toPx, toPy, min, max, size, pad);
+      return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Coordinate grid diagram">
+        <rect x="0" y="0" width="${size}" height="${size}" rx="12" fill="var(--surface-container-low)"/>
+        ${gridLines}
+        ${extra}
+      </svg>`;
+    }
+
+    function clipLineToBox(m, c, min, max) {
+      const pts = [];
+      const yAtMin = m * min + c;
+      const yAtMax = m * max + c;
+      if (yAtMin >= min && yAtMin <= max) pts.push([min, yAtMin]);
+      if (yAtMax >= min && yAtMax <= max) pts.push([max, yAtMax]);
+      if (m !== 0) {
+        const xAtMin = (min - c) / m;
+        const xAtMax = (max - c) / m;
+        if (xAtMin > min && xAtMin < max) pts.push([xAtMin, min]);
+        if (xAtMax > min && xAtMax < max) pts.push([xAtMax, max]);
+      }
+      if (pts.length < 2) return null;
+      return [pts[0], pts[1]];
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE LAB UPDATERS
+    // =========================================================================
+    function updateLab1() {
+      const xEl = document.getElementById('lab1-x');
+      const yEl = document.getElementById('lab1-y');
+      const outEl = document.getElementById('lab1-readout');
+      const svgEl = document.getElementById('lab1-svg');
+      if (!xEl || !yEl || !outEl || !svgEl) return;
+
+      const x = Number(xEl.value);
+      const y = Number(yEl.value);
+      const rhs = 2 * x - 1;
+      const onLine = y === rhs;
+      outEl.textContent = `Testing (${x}, ${y}): RHS = 2(${x}) - 1 = ${rhs}. ${onLine ? `Matches y = ${y} — On the line!` : `Does not match y = ${y} — Not on the line.`}`;
+
+      svgEl.innerHTML = buildGridSVG(-6, 8, (toPx, toPy, min, max) => {
+        const seg = clipLineToBox(2, -1, min, max);
+        let s = '';
+        if (seg) {
+          s += `<line x1="${toPx(seg[0][0])}" y1="${toPy(seg[0][1])}" x2="${toPx(seg[1][0])}" y2="${toPy(seg[1][1])}" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>`;
+        }
+        const dotColor = onLine ? 'var(--pine)' : 'var(--primary)';
+        s += `<circle cx="${toPx(x)}" cy="${toPy(y)}" r="7" fill="${dotColor}" stroke="var(--surface-container-low)" stroke-width="2"/>`;
+        s += `<text x="${toPx(x) + 10}" y="${toPy(y) - 8}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="${dotColor}">(${x}, ${y})</text>`;
+        return s;
+      });
+    }
+
+    function updateLab2() {
+      const mEl = document.getElementById('lab2-m');
+      const cEl = document.getElementById('lab2-c');
+      const outEl = document.getElementById('lab2-readout');
+      const svgEl = document.getElementById('lab2-svg');
+      if (!mEl || !cEl || !outEl || !svgEl) return;
+
+      const m = Number(mEl.value);
+      const c = Number(cEl.value);
+      const cStr = c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`;
+      const xInt = m === 0 ? 'None (horizontal)' : `(${(-c / m).toFixed(2).replace(/\.00$/, '')}, 0)`;
+      outEl.textContent = `Equation: y = ${m}x ${cStr} | y-intercept: (0, ${c}) | x-intercept: ${xInt}`;
+
+      svgEl.innerHTML = buildGridSVG(-6, 6, (toPx, toPy, min, max) => {
+        const seg = clipLineToBox(m, c, min, max);
+        let s = '';
+        if (seg) {
+          s += `<line x1="${toPx(seg[0][0])}" y1="${toPy(seg[0][1])}" x2="${toPx(seg[1][0])}" y2="${toPy(seg[1][1])}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>`;
+        }
+        s += `<circle cx="${toPx(0)}" cy="${toPy(c)}" r="6" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.5"/>`;
+        if (m !== 0) {
+          const xi = -c / m;
+          if (xi >= min && xi <= max) {
+            s += `<circle cx="${toPx(xi)}" cy="${toPy(0)}" r="6" fill="var(--pine)" stroke="var(--surface-container-low)" stroke-width="1.5"/>`;
+          }
+        }
+        return s;
+      });
+    }
+
+    function updateLab3() {
+      const mEl = document.getElementById('lab3-m');
+      const modeEl = document.getElementById('lab3-mode');
+      const outEl = document.getElementById('lab3-readout');
+      const svgEl = document.getElementById('lab3-svg');
+      if (!mEl || !modeEl || !outEl || !svgEl) return;
+
+      const m1 = Number(mEl.value);
+      const mode = modeEl.value;
+      const m2 = mode === 'parallel' ? m1 : -1 / m1;
+      const c2 = mode === 'parallel' ? -2 : 1;
+      outEl.textContent = mode === 'parallel'
+        ? `Line 1: y = ${m1}x + 1 | Parallel Line 2: y = ${m2}x - 2 (Same gradient: ${m1})`
+        : `Line 1: y = ${m1}x + 1 | Perpendicular Line 2: y = ${m2}x + 1 (Product m₁ × m₂ = -1)`;
+
+      svgEl.innerHTML = buildGridSVG(-6, 6, (toPx, toPy, min, max) => {
+        let s = '';
+        const seg1 = clipLineToBox(m1, 1, min, max);
+        const seg2 = clipLineToBox(m2, c2, min, max);
+        if (seg1) s += `<line x1="${toPx(seg1[0][0])}" y1="${toPy(seg1[0][1])}" x2="${toPx(seg1[1][0])}" y2="${toPy(seg1[1][1])}" stroke="var(--secondary)" stroke-width="3"/>`;
+        if (seg2) s += `<line x1="${toPx(seg2[0][0])}" y1="${toPy(seg2[0][1])}" x2="${toPx(seg2[1][0])}" y2="${toPy(seg2[1][1])}" stroke="var(--primary)" stroke-width="3" stroke-dasharray="${mode === 'parallel' ? 'none' : '6 4'}"/>`;
+        if (mode === 'perp') {
+          s += `<circle cx="${toPx(0)}" cy="${toPy(1)}" r="5" fill="var(--tertiary)"/>`;
+        }
+        return s;
+      });
+    }
+
+    function updateLab4() {
+      const presetEl = document.getElementById('lab4-preset');
+      const outEl = document.getElementById('lab4-readout');
+      const svgEl = document.getElementById('lab4-svg');
+      if (!presetEl || !outEl || !svgEl) return;
+
+      const presets = [
+        { a: [1, 3], b: [3, 7], m: 2, c: 1, eq: 'y = 2x + 1' },
+        { a: [-2, 5], b: [2, -3], m: -2, c: 1, eq: 'y = -2x + 1' },
+        { a: [-4, 1], b: [4, 5], m: 0.5, c: 3, eq: 'y = 0.5x + 3' }
+      ];
+      const p = presets[Number(presetEl.value)] || presets[0];
+      outEl.textContent = `A(${p.a[0]}, ${p.a[1]}), B(${p.b[0]}, ${p.b[1]}) -> m = (${p.b[1]} - ${p.a[1]}) / (${p.b[0]} - ${p.a[0]}) = ${p.m} | c = ${p.c} | Equation: ${p.eq}`;
+
+      svgEl.innerHTML = buildGridSVG(-6, 8, (toPx, toPy, min, max) => {
+        const seg = clipLineToBox(p.m, p.c, min, max);
+        let s = '';
+        if (seg) s += `<line x1="${toPx(seg[0][0])}" y1="${toPy(seg[0][1])}" x2="${toPx(seg[1][0])}" y2="${toPy(seg[1][1])}" stroke="var(--primary)" stroke-width="3"/>`;
+        // Rise-run triangle
+        s += `<line x1="${toPx(p.a[0])}" y1="${toPy(p.a[1])}" x2="${toPx(p.b[0])}" y2="${toPy(p.a[1])}" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3"/>`;
+        s += `<line x1="${toPx(p.b[0])}" y1="${toPy(p.a[1])}" x2="${toPx(p.b[0])}" y2="${toPy(p.b[1])}" stroke="var(--pine)" stroke-width="2" stroke-dasharray="4 3"/>`;
+        s += `<circle cx="${toPx(p.a[0])}" cy="${toPy(p.a[1])}" r="6" fill="var(--secondary)"/>`;
+        s += `<circle cx="${toPx(p.b[0])}" cy="${toPy(p.b[1])}" r="6" fill="var(--secondary)"/>`;
+        return s;
+      });
+    }
+
+    function updateLab5() {
+      const typeEl = document.getElementById('lab5-type');
+      const outEl = document.getElementById('lab5-readout');
+      const svgEl = document.getElementById('lab5-svg');
+      if (!typeEl || !outEl || !svgEl) return;
+
+      const isPara = typeEl.value === 'parallel';
+      const pt = isPara ? [2, 1] : [4, 1];
+      const m2 = isPara ? 2 : -0.5;
+      const c2 = isPara ? -3 : 3;
+      outEl.textContent = isPara
+        ? `Parallel: m = 2 through (2, 1) -> 1 = 2(2) + c -> c = -3 -> y = 2x - 3`
+        : `Perpendicular: m = -0.5 through (4, 1) -> 1 = -0.5(4) + c -> c = 3 -> y = -0.5x + 3`;
+
+      svgEl.innerHTML = buildGridSVG(-5, 6, (toPx, toPy, min, max) => {
+        let s = '';
+        const seg1 = clipLineToBox(2, -1, min, max);
+        const seg2 = clipLineToBox(m2, c2, min, max);
+        if (seg1) s += `<line x1="${toPx(seg1[0][0])}" y1="${toPy(seg1[0][1])}" x2="${toPx(seg1[1][0])}" y2="${toPy(seg1[1][1])}" stroke="var(--data-context)" stroke-width="2.5"/>`;
+        if (seg2) s += `<line x1="${toPx(seg2[0][0])}" y1="${toPy(seg2[0][1])}" x2="${toPx(seg2[1][0])}" y2="${toPy(seg2[1][1])}" stroke="var(--primary)" stroke-width="3"/>`;
+        s += `<circle cx="${toPx(pt[0])}" cy="${toPy(pt[1])}" r="6.5" fill="var(--pine)" stroke="var(--surface-container-low)" stroke-width="2"/>`;
+        s += `<text x="${toPx(pt[0]) + 9}" y="${toPy(pt[1]) - 7}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--pine)">(${pt[0]}, ${pt[1]})</text>`;
+        return s;
+      });
+    }
+
+    function updateLab6() {
+      const selEl = document.getElementById('lab6-ineq');
+      const outEl = document.getElementById('lab6-readout');
+      const svgEl = document.getElementById('lab6-svg');
+      if (!selEl || !outEl || !svgEl) return;
+
+      const mode = selEl.value;
+      const isSolid = mode === 'gte' || mode === 'lte';
+      const isAbove = mode === 'gte' || mode === 'gt';
+      outEl.textContent = `Boundary: ${isSolid ? 'Solid line (included)' : 'Dashed line (excluded)'}. Test (0, 0): 0 vs 1 -> shade ${isAbove ? 'above' : 'below'}!`;
+
+      svgEl.innerHTML = buildGridSVG(-4, 5, (toPx, toPy, min, max) => {
+        // y = x + 1 -> corners of polygon
+        let polyPts = '';
+        if (isAbove) {
+          polyPts = `${toPx(min)},${toPy(min + 1)} ${toPx(max - 1)},${toPy(max)} ${toPx(min)},${toPy(max)}`;
+        } else {
+          polyPts = `${toPx(min)},${toPy(min + 1)} ${toPx(max - 1)},${toPy(max)} ${toPx(max)},${toPy(max)} ${toPx(max)},${toPy(min)} ${toPx(min)},${toPy(min)}`;
+        }
+        let s = `<polygon points="${polyPts}" fill="var(--primary-container)" opacity="0.65"/>`;
+        s += `<line x1="${toPx(min)}" y1="${toPy(min + 1)}" x2="${toPx(max - 1)}" y2="${toPy(max)}" stroke="var(--primary)" stroke-width="3" ${isSolid ? '' : 'stroke-dasharray="7 5"'}/>`;
+        return s;
+      });
+    }
+
+    function updateLab7() {
+      const xEl = document.getElementById('lab7-x');
+      const outEl = document.getElementById('lab7-readout');
+      if (!xEl || !outEl) return;
+      const x = Number(xEl.value);
+      const fx = 2 * x + 3;
+      const twoFx = 2 * fx;
+      const f3x = 2 * (3 * x) + 3;
+      outEl.textContent = `x = ${x} -> f(${x}) = ${fx} | 2f(${x}) = ${twoFx} | f(3 × ${x}) = f(${3 * x}) = ${f3x}`;
+    }
+
+    function updateLab8() {
+      const xEl = document.getElementById('lab8-x');
+      const outEl = document.getElementById('lab8-readout');
+      if (!xEl || !outEl) return;
+      const x = Number(xEl.value);
+      const gx = x * x;
+      const fgx = 2 * gx + 1;
+      const fx = 2 * x + 1;
+      const gfx = fx * fx;
+      outEl.textContent = `x = ${x} -> fg(${x}) = f(${gx}) = ${fgx}, whereas gf(${x}) = g(${fx}) = ${gfx}. ${fgx === gfx ? 'Equal at this point!' : 'Notice fg(x) ≠ gf(x)!'}`;
+    }
+
+    function renderQuestionDiagram(diagramId) {
+      if (diagramId === 'q4_1_graph') {
+        return buildGridSVG(-3, 6, (toPx, toPy, min, max) => {
+          const seg = clipLineToBox(2, 1, min, max);
+          let s = '';
+          if (seg) s += `<line x1="${toPx(seg[0][0])}" y1="${toPy(seg[0][1])}" x2="${toPx(seg[1][0])}" y2="${toPy(seg[1][1])}" stroke="var(--primary)" stroke-width="3"/>`;
+          s += `<circle cx="${toPx(0)}" cy="${toPy(1)}" r="5" fill="var(--secondary)"/>`;
+          s += `<circle cx="${toPx(2)}" cy="${toPy(5)}" r="5" fill="var(--secondary)"/>`;
+          return s;
+        });
+      }
+      if (diagramId === 'q6_1_graph') {
+        return buildGridSVG(-4, 5, (toPx, toPy, min, max) => {
+          // y > x - 1: shaded above dashed line
+          const polyPts = `${toPx(min + 1)},${toPy(min)} ${toPx(max)},${toPy(max - 1)} ${toPx(max)},${toPy(max)} ${toPx(min)},${toPy(max)} ${toPx(min)},${toPy(min)}`;
+          let s = `<polygon points="${polyPts}" fill="var(--primary-container)" opacity="0.65"/>`;
+          s += `<line x1="${toPx(min + 1)}" y1="${toPy(min)}" x2="${toPx(max)}" y2="${toPy(max - 1)}" stroke="var(--primary)" stroke-width="3" stroke-dasharray="7 5"/>`;
+          return s;
+        });
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // 5. RENDER QUESTIONS & STRICT 1-ATTEMPT HINT / 3-ATTEMPT LOCK MECHANICS
+    // =========================================================================
+    function renderAllQuestions() {
+      for (let m = 1; m <= 8; m++) {
+        const container = document.getElementById(`questions-mod-${m}`);
+        if (!container) continue;
+        const modQuestions = QUESTIONS.filter((q) => q.module === m);
+        container.innerHTML = modQuestions.map((q) => buildQuestionHTML(q)).join('');
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function buildQuestionHTML(q) {
+      const qs = getQState(q.id);
+      const cardClass = qs.solved ? 'question-card state-solved' : (qs.locked ? 'question-card state-locked' : 'question-card');
+
+      let dotsHtml = '';
+      for (let i = 1; i <= 3; i++) {
+        let cls = 'attempt-dot';
+        if (qs.solved && i === qs.attempts) cls += ' won';
+        else if (i <= qs.attempts) cls += ' used';
+        dotsHtml += `<span class="${cls}" aria-hidden="true"></span>`;
+      }
+
+      const diagramHtml = q.diagramId ? `<div class="q-diagram">${renderQuestionDiagram(q.diagramId)}</div>` : '';
+
+      let inputSectionHtml = '';
+      if (q.type === 'mcq') {
+        const buttons = q.options.map((opt, idx) => {
+          const isSelected = qs.lastInput === opt;
+          return `<button type="button" class="mcq-btn ${isSelected ? 'selected' : ''}" data-qid="${q.id}" data-val="${escapeAttr(opt)}" onclick="selectMcqOption('${q.id}', ${idx})" ${qs.locked ? 'disabled' : ''}>${escapeHtml(opt)}</button>`;
+        }).join('');
+        inputSectionHtml = `
+          <div class="input-group">
+            <label>Select your answer</label>
+            <div class="mcq-options" id="mcq-group-${q.id}">${buttons}</div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" id="submit-${q.id}" onclick="checkAnswer('${q.id}')" ${qs.locked ? 'disabled' : ''}>
+              <span>${qs.locked ? (qs.solved ? 'Completed' : 'Locked (3/3 Used)') : 'Check Answer'}</span>
+            </button>
+          </div>
+        `;
+      } else {
+        inputSectionHtml = `
+          <div class="answer-row">
+            <div class="input-wrap">
+              <label for="input-${q.id}">${escapeHtml(q.inputLabel || 'Your answer')}</label>
+              <input type="text" id="input-${q.id}" value="${escapeAttr(qs.lastInput || '')}" placeholder="${escapeAttr(q.placeholder || '')}" ${qs.locked ? 'disabled' : ''} onkeydown="if(event.key==='Enter'){checkAnswer('${q.id}');}">
+            </div>
+            <button type="button" class="btn btn-primary" id="submit-${q.id}" onclick="checkAnswer('${q.id}')" ${qs.locked ? 'disabled' : ''}>
+              <span>${qs.locked ? (qs.solved ? 'Completed' : 'Locked (3/3 Used)') : 'Check Answer'}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // Visibility strictly enforced:
+      // Hint hidden until attempts >= 1 (unless solved on attempt 1)
+      const hintVisible = qs.attempts >= 1 && !qs.solved;
+      // Worked solution hidden until attempts >= 3 (locked) OR solved
+      const solVisible = qs.solved || qs.attempts >= 3;
+
+      let feedbackClass = 'feedback-banner';
+      let feedbackText = '';
+      if (qs.solved) {
+        feedbackClass += ' visible is-correct';
+        feedbackText = `Correct! Well done, Elf Scholar (${qs.attempts} ${qs.attempts === 1 ? 'attempt' : 'attempts'}).`;
+      } else if (qs.locked) {
+        feedbackClass += ' visible is-wrong';
+        feedbackText = `3 of 3 attempts used — this question is now locked and the worked solution is shown below.`;
+      } else if (qs.attempts > 0) {
+        feedbackClass += ' visible is-wrong';
+        feedbackText = `Not quite right — ${3 - qs.attempts} ${3 - qs.attempts === 1 ? 'attempt' : 'attempts'} remaining. Your hint is unlocked below!`;
+      }
+
+      const hintBadgeText = qs.attempts >= 1 ? 'Hint unlocked' : 'Hint unlocks after 1 attempt';
+      const solBadgeText = solVisible ? 'Worked solution unlocked' : 'Solution unlocks after 3 attempts';
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-top-bar">
+            <span class="q-number">${escapeHtml(q.label)}</span>
+            <div class="attempt-dots" aria-label="Attempts used: ${qs.attempts} of 3">
+              <span>Attempts ${qs.attempts}/3</span>
+              ${dotsHtml}
+            </div>
+          </div>
+
+          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+          ${diagramHtml}
+          ${inputSectionHtml}
+
+          <div class="unlock-status-row">
+            <span class="lock-badge ${qs.attempts >= 1 ? 'unlocked' : ''}">${hintBadgeText}</span>
+            <span class="lock-badge ${solVisible ? (qs.solved ? 'solved-badge' : 'unlocked') : ''}">${solBadgeText}</span>
+          </div>
+
+          <div class="${feedbackClass}" id="fb-${q.id}" role="status">${escapeHtml(feedbackText)}</div>
+
+          <div class="hint-box ${hintVisible ? 'visible' : ''}" id="hint-${q.id}">
+            <span class="hint-title">Festive Hint (Unlocked after Attempt 1)</span>
+            <div>${escapeHtml(q.hint)}</div>
+          </div>
+
+          <div class="solution-box ${solVisible ? 'visible' : ''}" id="sol-${q.id}">
+            <span class="solution-title">Full Worked Solution</span>
+            <div style="white-space: pre-line;">${escapeHtml(q.solution)}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function selectMcqOption(qId, optIndex) {
+      const qs = getQState(qId);
+      if (qs.locked) return;
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q || !q.options[optIndex]) return;
+      qs.lastInput = q.options[optIndex];
+      const group = document.getElementById(`mcq-group-${qId}`);
+      if (group) {
+        const btns = group.querySelectorAll('.mcq-btn');
+        btns.forEach((b, idx) => {
+          b.classList.toggle('selected', idx === optIndex);
+        });
+      }
+      saveState();
+    }
+
+    function normaliseMathInput(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/−/g, '-');
+    }
+
+    function checkAnswer(qId) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      const qs = getQState(qId);
+      if (qs.locked) return;
+
+      let userVal = '';
+      if (q.type === 'mcq') {
+        userVal = qs.lastInput || '';
+      } else {
+        const inp = document.getElementById(`input-${qId}`);
+        userVal = inp ? inp.value : '';
+      }
+
+      if (!String(userVal).trim()) {
+        const fb = document.getElementById(`fb-${qId}`);
+        if (fb) {
+          fb.className = 'feedback-banner visible is-warn';
+          fb.textContent = 'Please enter or select an answer before checking (this does not use an attempt).';
+        }
+        return;
+      }
+
+      qs.lastInput = String(userVal).trim();
+      qs.attempts += 1;
+
+      let isCorrect = false;
+      if (q.type === 'mcq') {
+        isCorrect = qs.lastInput === q.answer;
+      } else {
+        const normUser = normaliseMathInput(qs.lastInput);
+        isCorrect = q.accepted.some((ans) => normaliseMathInput(ans) === normUser);
+      }
+
+      if (isCorrect) {
+        qs.solved = true;
+        qs.locked = true;
+      } else if (qs.attempts >= 3) {
+        qs.locked = true;
+      }
+
+      // Re-render only this module's question card cleanly
+      const cardEl = document.getElementById(`card-${qId}`);
+      if (cardEl) {
+        cardEl.outerHTML = buildQuestionHTML(q);
+      }
+
+      updateScoreboardAndCertificate();
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. SCOREBOARD, NAV STATUS & CERTIFICATE LIVE PREVIEW
+    // =========================================================================
+    function getStats() {
+      let completed = 0;
+      let correct = 0;
+      let modulesDone = 0;
+
+      for (const q of QUESTIONS) {
+        const qs = getQState(q.id);
+        if (qs.locked) completed += 1;
+        if (qs.solved) correct += 1;
+      }
+
+      for (let m = 1; m <= 8; m++) {
+        const modQs = QUESTIONS.filter((q) => q.module === m);
+        const modDoneCount = modQs.filter((q) => getQState(q.id).locked).length;
+        const modSolvedCount = modQs.filter((q) => getQState(q.id).solved).length;
+        const isModComplete = modDoneCount === modQs.length;
+        if (isModComplete) modulesDone += 1;
+
+        const statusEl = document.getElementById(`status-mod-${m}`);
+        if (statusEl) {
+          statusEl.textContent = `${modDoneCount} / ${modQs.length} Done (${modSolvedCount} Correct)`;
+          statusEl.classList.toggle('complete', isModComplete);
+        }
+        const navEl = document.getElementById(`nav-mod-${m}`);
+        if (navEl) {
+          navEl.classList.toggle('done', isModComplete);
+        }
+      }
+
+      let rank = 'Apprentice Elf';
+      if (completed === 24 && correct >= 21) rank = 'Golden Reindeer Honours';
+      else if (completed === 24) rank = 'Senior Sleigh Mathematician';
+      else if (completed >= 16) rank = 'Chief Wrapping Navigator';
+      else if (completed >= 8) rank = 'Workshop Elf Scholar';
+
+      return { completed, correct, modulesDone, total: QUESTIONS.length, rank };
+    }
+
+    function updateScoreboardAndCertificate() {
+      const stats = getStats();
+      const pct = Math.round((stats.completed / stats.total) * 100);
+
+      const kpiCompleted = document.getElementById('kpi-completed');
+      const kpiPct = document.getElementById('kpi-percent-label');
+      const bar = document.getElementById('overall-progress-bar');
+      const kpiScore = document.getElementById('kpi-score');
+      const kpiModules = document.getElementById('kpi-modules');
+      const kpiRank = document.getElementById('kpi-rank');
+
+      if (kpiCompleted) kpiCompleted.textContent = `${stats.completed} / ${stats.total}`;
+      if (kpiPct) kpiPct.textContent = `${pct}% of your revision route complete`;
+      if (bar) bar.style.width = `${pct}%`;
+      if (kpiScore) kpiScore.textContent = `${stats.correct} / ${stats.total}`;
+      if (kpiModules) kpiModules.textContent = `${stats.modulesDone} / 8`;
+      if (kpiRank) kpiRank.textContent = stats.rank;
+
+      const nameDisplay = (appState.studentName || '').trim() || 'Your Name Here';
+      const certNameEl = document.getElementById('cert-preview-name');
+      const certSummaryEl = document.getElementById('cert-preview-summary');
+      const certSealEl = document.getElementById('cert-preview-seal');
+      const certNoteEl = document.getElementById('cert-eligibility-note');
+
+      if (certNameEl) certNameEl.textContent = nameDisplay;
+      if (certSummaryEl) {
+        certSummaryEl.textContent = `For completing the Algebra 14 Christmas Revision Programme (Lessons 1–10: Straight-Line Graphs, Parallel & Perpendicular Lines, Inequalities & Functions), completing ${stats.completed} / 24 challenges with ${stats.correct} / 24 correct answers.`;
+      }
+      if (certSealEl) {
+        certSealEl.innerHTML = `<i data-lucide="award" aria-hidden="true" width="15" height="15"></i><span>${escapeHtml(stats.rank)} · 16 December 2026</span>`;
+      }
+      if (certNoteEl) {
+        certNoteEl.textContent = `Progress recorded: ${stats.completed} / 24 questions completed (${stats.correct} correct). Rank: ${stats.rank}.`;
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateCertificateName(val) {
+      appState.studentName = val;
+      updateScoreboardAndCertificate();
+      saveState();
+    }
+
+    // =========================================================================
+    // 7. CERTIFICATE EXPORT — GENUINE VECTOR PDF GENERATOR + PNG EXPORT
+    // =========================================================================
+    function pdfEscape(str) {
+      return String(str || '')
+        .replace(/[^\x20-\x7E]/g, '-')
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+    }
+
+    function buildCertificatePDFBytes(studentName, stats) {
+      // A4 Landscape: 841.89 x 595.28 pt
+      const W = 841.89;
+      const H = 595.28;
+      const safeName = pdfEscape(studentName);
+      const safeRank = pdfEscape(stats.rank);
+      const line1 = pdfEscape(`For dedication across the Algebra 14 Christmas Revision Programme (Lessons 1 to 10),`);
+      const line2 = pdfEscape(`completing ${stats.completed} of 24 challenges with ${stats.correct} of 24 correct answers.`);
+
+      // Outwood North Pole colours in PDF 0..1 RGB:
+      // Plum: 0.353 0.122 0.431 | Berry: 0.722 0.094 0.420 | Gold: 0.831 0.608 0.102 | Cream: 0.996 0.976 0.992 | Pine: 0.098 0.420 0.271
+      const commands = [
+        // Background cream
+        '0.996 0.976 0.992 rg',
+        `0 0 ${W} ${H} re f`,
+        // Outer Plum Border
+        '0.353 0.122 0.431 RG 10 w',
+        `24 24 ${W - 48} ${H - 48} re S`,
+        // Inner Gold Border
+        '0.831 0.608 0.102 RG 3 w',
+        `38 38 ${W - 76} ${H - 76} re S`,
+        // Top Festive Header Band (Plum)
+        '0.353 0.122 0.431 rg',
+        `38 ${H - 120} ${W - 76} 82 re f`,
+        // Magenta Ribbon Accent
+        '0.722 0.094 0.420 rg',
+        `38 ${H - 128} ${W - 76} 8 re f`,
+
+        // Outwood Academy North Pole Vector Crest (top centre-left on band)
+        '0.831 0.608 0.102 RG 2.5 w 0.722 0.094 0.420 rg',
+        `95 ${H - 52} m 135 ${H - 52} l 135 ${H - 84} l 115 ${H - 106} l 95 ${H - 84} l h B`,
+        // Diagonal gold sash on shield
+        '0.831 0.608 0.102 rg',
+        `97 ${H - 78} m 133 ${H - 64} l 133 ${H - 72} l 97 ${H - 86} l h f`,
+        // Line graph inside shield
+        '1 1 1 RG 2 w',
+        `103 ${H - 96} m 127 ${H - 80} l S`,
+
+        // Header text on Plum band
+        'BT /F2 13 Tf 0.99 0.95 0.84 rg 160 518 Td (OUTWOOD ACADEMY NORTH POLE  -  MATHEMATICS DEPARTMENT) Tj ET',
+        'BT /F1 10 Tf 0.97 0.83 0.91 rg 160 498 Td (OFFICIAL ELF SCHOLAR COMMENDATION  |  ALGEBRA 14: LESSONS 1 TO 10) Tj ET',
+
+        // Decorative snowflakes (gold dots & crosses)
+        '0.831 0.608 0.102 RG 1.5 w',
+        '760 440 m 780 440 l S 770 430 m 770 450 l S 763 433 m 777 447 l S 763 447 m 777 433 l S',
+        '72 440 m 92 440 l S 82 430 m 82 450 l S 75 433 m 89 447 l S 75 447 m 89 433 l S',
+
+        // Certificate Title
+        'BT /F2 30 Tf 0.722 0.094 0.420 rg 205 408 Td (Certificate of Algebra 14 Mastery) Tj ET',
+        'BT /F1 13 Tf 0.357 0.247 0.388 rg 295 374 Td (This festive commendation is proudly awarded to) Tj ET',
+
+        // Student Name + Gold Underline
+        `BT /F2 28 Tf 0.353 0.122 0.431 rg ${Math.max(120, Math.round(421 - safeName.length * 8.2))} 318 Td (${safeName}) Tj ET`,
+        '0.831 0.608 0.102 RG 2.5 w 190 302 m 652 302 l S',
+
+        // Achievement Lines
+        `BT /F1 13 Tf 0.149 0.071 0.173 rg 165 262 Td (${line1}) Tj ET`,
+        `BT /F1 13 Tf 0.149 0.071 0.173 rg 215 240 Td (${line2}) Tj ET`,
+
+        // Rank Pill Badge
+        '0.992 0.953 0.843 rg 0.831 0.608 0.102 RG 2 w',
+        '271 182 300 32 re B',
+        `BT /F2 12 Tf 0.439 0.306 0.016 rg ${Math.max(285, Math.round(421 - safeRank.length * 3.8))} 194 Td (RANK: ${safeRank}) Tj ET`,
+
+        // Footer Divider
+        '0.87 0.80 0.89 RG 1 w 80 144 m 762 144 l S',
+
+        // Signature Block (Mr Scott)
+        'BT /F3 22 Tf 0.722 0.094 0.420 rg 90 105 Td (Mr Scott) Tj ET',
+        '0.353 0.122 0.431 RG 1.2 w 88 94 m 290 94 l S',
+        'BT /F2 10 Tf 0.353 0.122 0.431 rg 88 78 Td (MR SCOTT - HEAD OF ELF OPERATIONS) Tj ET',
+        'BT /F1 9 Tf 0.357 0.247 0.388 rg 88 64 Td (Outwood Academy North Pole) Tj ET',
+
+        // Date & Verification Block
+        'BT /F2 13 Tf 0.353 0.122 0.431 rg 595 102 Td (16 December 2026) Tj ET',
+        'BT /F1 9.5 Tf 0.098 0.420 0.271 rg 568 78 Td (VERIFIED NORTH POLE DISPATCH) Tj ET',
+        'BT /F1 9 Tf 0.357 0.247 0.388 rg 572 64 Td (Algebra 14 Full Curriculum) Tj ET'
+      ].join('\n');
+
+      const objects = [];
+      objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      objects.push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+      objects.push(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>\nendobj\n`);
+      objects.push('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
+      objects.push('5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n');
+      objects.push('6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic >>\nendobj\n');
+      objects.push(`7 0 obj\n<< /Length ${commands.length} >>\nstream\n${commands}\nendstream\nendobj\n`);
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      for (const obj of objects) {
+        offsets.push(pdf.length);
+        pdf += obj;
+      }
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+      const bytes = new Uint8Array(pdf.length);
+      for (let i = 0; i < pdf.length; i++) {
+        bytes[i] = pdf.charCodeAt(i) & 0xff;
+      }
+      return bytes;
+    }
+
+    function downloadCertificatePDF() {
+      const nameInput = document.getElementById('student-name-input');
+      const statusEl = document.getElementById('cert-download-status');
+      const studentName = (nameInput ? nameInput.value : appState.studentName).trim();
+
+      if (!studentName) {
+        if (statusEl) {
+          statusEl.className = 'feedback-banner visible is-warn';
+          statusEl.textContent = 'Please enter your name above before downloading your certificate.';
+        }
+        return;
+      }
+
+      const stats = getStats();
+      const bytes = buildCertificatePDFBytes(studentName, stats);
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Outwood_North_Pole_Algebra14_${studentName.replace(/[^a-zA-Z0-9]+/g, '_')}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+      if (statusEl) {
+        statusEl.className = 'feedback-banner visible is-correct';
+        statusEl.textContent = `PDF certificate generated for ${studentName}! If your viewer blocks direct PDF downloads, use "Download PNG Image" or "Print".`;
+      }
+    }
+
+    function downloadCertificatePNG() {
+      const nameInput = document.getElementById('student-name-input');
+      const statusEl = document.getElementById('cert-download-status');
+      const studentName = (nameInput ? nameInput.value : appState.studentName).trim();
+
+      if (!studentName) {
+        if (statusEl) {
+          statusEl.className = 'feedback-banner visible is-warn';
+          statusEl.textContent = 'Please enter your name above before exporting your PNG certificate.';
+        }
+        return;
+      }
+
+      const stats = getStats();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 1130;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Read colours from :root CSS variables
+      const rootStyle = getComputedStyle(document.documentElement);
+      const cCream = rootStyle.getPropertyValue('--background').trim();
+      const cPlum = rootStyle.getPropertyValue('--secondary').trim();
+      const cBerry = rootStyle.getPropertyValue('--primary').trim();
+      const cGold = rootStyle.getPropertyValue('--tertiary').trim();
+      const cGoldSoft = rootStyle.getPropertyValue('--tertiary-soft').trim();
+      const cInk = rootStyle.getPropertyValue('--on-surface').trim();
+      const cMuted = rootStyle.getPropertyValue('--on-surface-variant').trim();
+      const cPine = rootStyle.getPropertyValue('--pine').trim();
+      const cWhite = rootStyle.getPropertyValue('--surface-container-low').trim();
+
+      ctx.fillStyle = cCream;
+      ctx.fillRect(0, 0, 1600, 1130);
+
+      ctx.strokeStyle = cPlum;
+      ctx.lineWidth = 18;
+      ctx.strokeRect(44, 44, 1512, 1042);
+
+      ctx.strokeStyle = cGold;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(70, 70, 1460, 990);
+
+      // Top header banner
+      ctx.fillStyle = cPlum;
+      ctx.fillRect(70, 70, 1460, 175);
+      ctx.fillStyle = cBerry;
+      ctx.fillRect(70, 245, 1460, 14);
+
+      // Shield crest
+      ctx.fillStyle = cBerry;
+      ctx.strokeStyle = cGold;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(140, 102);
+      ctx.lineTo(228, 102);
+      ctx.lineTo(228, 170);
+      ctx.lineTo(184, 218);
+      ctx.lineTo(140, 170);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = cWhite;
+      ctx.font = '800 28px DM Sans, sans-serif';
+      ctx.fillText('OUTWOOD ACADEMY NORTH POLE · MATHEMATICS', 265, 150);
+      ctx.fillStyle = cGoldSoft;
+      ctx.font = '600 20px DM Sans, sans-serif';
+      ctx.fillText('Official Winter Term Revision Commendation · Algebra 14 (Lessons 1–10)', 265, 192);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = cBerry;
+      ctx.font = '900 58px DM Sans, sans-serif';
+      ctx.fillText('Certificate of Algebra 14 Mastery', 800, 385);
+
+      ctx.fillStyle = cMuted;
+      ctx.font = '600 26px DM Sans, sans-serif';
+      ctx.fillText('This festive commendation is proudly awarded to', 800, 448);
+
+      ctx.fillStyle = cPlum;
+      ctx.font = '900 62px DM Sans, sans-serif';
+      ctx.fillText(studentName, 800, 545);
+
+      ctx.strokeStyle = cGold;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(360, 572);
+      ctx.lineTo(1240, 572);
+      ctx.stroke();
+
+      ctx.fillStyle = cInk;
+      ctx.font = '500 26px DM Sans, sans-serif';
+      ctx.fillText('For completing the Algebra 14 Christmas Revision Programme (Lessons 1–10),', 800, 645);
+      ctx.fillText(`completing ${stats.completed} / 24 challenges with ${stats.correct} / 24 correct answers.`, 800, 688);
+
+      // Rank pill
+      ctx.fillStyle = cGoldSoft;
+      ctx.strokeStyle = cGold;
+      ctx.lineWidth = 3;
+      ctx.fillRect(500, 745, 600, 62);
+      ctx.strokeRect(500, 745, 600, 62);
+      ctx.fillStyle = cPlum;
+      ctx.font = '800 24px DM Sans, sans-serif';
+      ctx.fillText(`RANK: ${stats.rank.toUpperCase()}`, 800, 785);
+
+      // Footer
+      ctx.textAlign = 'left';
+      ctx.fillStyle = cBerry;
+      ctx.font = 'italic 800 44px Georgia, serif';
+      ctx.fillText('Mr Scott', 150, 940);
+      ctx.strokeStyle = cPlum;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(150, 956);
+      ctx.lineTo(540, 956);
+      ctx.stroke();
+      ctx.fillStyle = cPlum;
+      ctx.font = '800 20px DM Sans, sans-serif';
+      ctx.fillText('MR SCOTT · HEAD OF ELF OPERATIONS', 150, 990);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = cPlum;
+      ctx.font = '800 28px DM Sans, sans-serif';
+      ctx.fillText('16 December 2026', 1450, 945);
+      ctx.fillStyle = cPine;
+      ctx.font = '700 20px DM Sans, sans-serif';
+      ctx.fillText('VERIFIED NORTH POLE DISPATCH', 1450, 990);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const base64 = dataUrl.split(',')[1];
+      const fname = `Outwood_North_Pole_Algebra14_${studentName.replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: 'image/png',
+          encoding: 'base64',
+          filename: fname
+        });
+      } else {
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = fname;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      if (statusEl) {
+        statusEl.className = 'feedback-banner visible is-correct';
+        statusEl.textContent = `PNG certificate exported for ${studentName}!`;
+      }
+    }
+
+    // =========================================================================
+    // 8. FALLING SNOW ANIMATION (Canvas)
+    // =========================================================================
+    let snowFlakes = [];
+    let snowAnimId = null;
+
+    function initSnowCanvas() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const rootStyle = getComputedStyle(document.documentElement);
+      const snowWhite = rootStyle.getPropertyValue('--snow-white').trim();
+      const snowGold = rootStyle.getPropertyValue('--snow-gold').trim();
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function buildFlakes(count) {
+        snowFlakes = [];
+        for (let i = 0; i < count; i++) {
+          snowFlakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 1.6 + Math.random() * 4.2,
+            vy: 0.7 + Math.random() * 1.9,
+            vx: (Math.random() - 0.5) * 0.8,
+            wobble: Math.random() * Math.PI * 2,
+            gold: i % 9 === 0
+          });
+        }
+      }
+
+      function applySnowLevel() {
+        const lbl = document.getElementById('snow-toggle-label');
+        if (appState.snowLevel === 'off') {
+          buildFlakes(0);
+          if (lbl) lbl.textContent = 'Snowfall: Off';
+        } else if (appState.snowLevel === 'gentle') {
+          buildFlakes(55);
+          if (lbl) lbl.textContent = 'Snowfall: Gentle';
+        } else {
+          buildFlakes(135);
+          if (lbl) lbl.textContent = 'Snowfall: Festive Blizzard';
+        }
+      }
+      window._applySnowLevel = applySnowLevel;
+      applySnowLevel();
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const f of snowFlakes) {
+          f.wobble += 0.018;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.wobble) * 0.45;
+          if (f.y > canvas.height + 8) {
+            f.y = -8;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 8) f.x = -8;
+          if (f.x < -8) f.x = canvas.width + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.gold ? snowGold : snowWhite;
+          ctx.fill();
+        }
+        snowAnimId = requestAnimationFrame(drawFrame);
+      }
+
+      if (snowAnimId) cancelAnimationFrame(snowAnimId);
+      drawFrame();
+    }
+
+    function cycleSnowIntensity() {
+      if (appState.snowLevel === 'blizzard') appState.snowLevel = 'gentle';
+      else if (appState.snowLevel === 'gentle') appState.snowLevel = 'off';
+      else appState.snowLevel = 'blizzard';
+      if (typeof window._applySnowLevel === 'function') window._applySnowLevel();
+      saveState();
+    }
+
+    // =========================================================================
+    // 9. TWO-STEP INLINE RESET & UTILITIES
+    // =========================================================================
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = 'Click again to confirm reset';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            const s = btn.querySelector('span');
+            if (s) s.textContent = 'Reset Progress';
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = 'Reset Progress';
+
+      appState.questions = {};
+      appState.studentName = '';
+      const nameInp = document.getElementById('student-name-input');
+      if (nameInp) nameInp.value = '';
+      renderAllQuestions();
+      updateScoreboardAndCertificate();
+      saveState();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // =========================================================================
+    // 10. INITIALISE APP
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              studentName: typeof saved.studentName === 'string' ? saved.studentName : '',
+              snowLevel: saved.snowLevel || 'blizzard',
+              questions: saved.questions && typeof saved.questions === 'object' ? saved.questions : {}
+            };
+          }
+        }
+      } catch (e) {
+        // Proceed with default fresh state
+      }
+
+      const nameInp = document.getElementById('student-name-input');
+      if (nameInp && appState.studentName) nameInp.value = appState.studentName;
+
+      updateLab1();
+      updateLab2();
+      updateLab3();
+      updateLab4();
+      updateLab5();
+      updateLab6();
+      updateLab7();
+      updateLab8();
+
+      renderAllQuestions();
+      updateScoreboardAndCertificate();
+      initSnowCanvas();
+
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(document.body, {
+            delimiters: [
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          // Graceful fallback
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
